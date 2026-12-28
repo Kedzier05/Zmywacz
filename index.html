@@ -1,0 +1,19 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zmazywacz</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#eef1f4;--fg:#17212b;--card:#fff;--a:#0b7a75;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#141b22;--fg:#e8eef2;--card:#202b35;--a:#35bdb2}}
+body{margin:0 auto;max-width:900px;padding:16px;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif}
+h1{margin:0 0 4px}canvas{width:100%;touch-action:none;background:var(--card);cursor:crosshair;margin:12px 0}
+.r{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+button,select,.f{font:inherit;padding:10px 14px;border:2px solid var(--a);border-radius:6px;background:var(--card);color:var(--fg)}
+#go{background:var(--a);color:var(--bg)}#t{width:100%}[hidden]{display:none!important}
+</style></head><body>
+<h1>Zmazywacz</h1><p>Wczytaj plik i zaznacz palcem lub myszą napis do usunięcia. Plik nie opuszcza Twojego urządzenia.</p>
+<label class="f">Wybierz zdjęcie lub film <input id="file" type="file" accept="image/*,video/*"></label>
+<canvas id="c" width="640" height="200"></canvas>
+<div id="vid" hidden><input id="t" type="range" min="0" step="0.01" value="0" aria-label="Czas filmu">
+<div class="r"><button id="play">Odtwórz / pauza</button><button id="track">Śledź napis od tej chwili</button><button id="key">Usuń punkt w tej chwili</button><span id="time"></span></div></div>
+<div class="r"><select id="sel" aria-label="Obszar"></select><button id="del">Usuń obszar</button>
+<label><input id="show" type="checkbox" checked> pokaż ramki</label><button id="go">Zapisz wynik</button></div>
+<p id="msg" role="status"></p><script src="app.js"></script></body></html>
